@@ -1,1 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisi kisi yez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0c;--panel:#111316;--panel2:#171a1e;--text:#f2f3f4;--muted:#92979f;--line:#292d33;--accent:#d9dde2;--glow:rgba(190,200,215,.16);--wave1:rgba(120,145,185,.14);--wave2:rgba(85,105,140,.11);--wave3:rgba(160,175,195,.09);--tone-dark:rgba(9,10,12,.92);--tone-light:rgba(118,128,144,.28);--ray-sharp:rgba(218,228,242,.26);--ray-soft:rgba(145,165,195,.1);--ray-delay:0s}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden;position:relative;display:flex;flex-direction:column;transition:background .35s,color .35s}
 
+/* Siklus background berubah warna dari gelap ke terang secara loop */
+.bg-tone-cycle{position:fixed;inset:-35%;z-index:-4;pointer-events:none;background:linear-gradient(155deg,var(--tone-dark) 0%,var(--tone-dark) 35%,var(--tone-light) 100%);background-size:220% 220%;filter:blur(32px);will-change:background-position,opacity,filter;animation:darkToLightLoop 14s ease-in-out infinite alternate}
+
+@keyframes darkToLightLoop{
+  0%{background-position:0% 0%;opacity:.55;filter:brightness(.72) blur(34px)}
+  50%{background-position:65% 55%;opacity:.85;filter:brightness(1.08) blur(30px)}
+  100%{background-position:100% 100%;opacity:1;filter:brightness(1.38) blur(28px)}
+}
+
+/* Sinar diagonal tajam dari pojok kanan atas ke pojok kiri bawah: hilang di ujung & loop */
+.bg-diagonal-ray{position:fixed;inset:-65%;z-index:-3;pointer-events:none;background:linear-gradient(90deg,transparent 43.5%,var(--ray-soft) 45.2%,transparent 46.4%,transparent 48.6%,var(--ray-sharp) 49.8%,var(--ray-sharp) 50.4%,var(--ray-soft) 52.2%,transparent 54.2%);filter:blur(3px);opacity:0;will-change:transform,opacity;animation:rayLoop 12s linear infinite;animation-delay:var(--ray-delay,0s)}
+
+@keyframes rayLoop{
+  0%{transform:rotate(-38deg) translate3d(24%,-18%,0);opacity:0}
+  14%{transform:rotate(-38deg) translate3d(16%,-12%,0);opacity:.95}
+  78%{transform:rotate(-38deg) translate3d(-16%,12%,0);opacity:.95}
+  95%,100%{transform:rotate(-38deg) translate3d(-24%,18%,0);opacity:0}
+}
+
+/* Gradien gelombang bergerak (aktif di semua tema kecuali Lock In) */
+.bg-wave{position:fixed;inset:-30%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 18% 25%,var(--wave1),transparent 70%),radial-gradient(ellipse 65% 50% at 82% 72%,var(--wave2),transparent 72%),radial-gradient(ellipse 55% 40% at 55% 35%,var(--wave3),transparent 75%),linear-gradient(125deg,transparent 15%,var(--wave1) 50%,transparent 85%);background-size:190% 190%;filter:blur(36px);will-change:transform,background-position;animation:waveShift 22s ease-in-out infinite alternate}
+
+@keyframes waveShift{
+  0%{transform:translate3d(-3%,-2%,0) scale(1);background-position:0% 15%}
+  50%{transform:translate3d(3%,2%,0) scale(1.07);background-position:100% 65%}
+  100%{transform:translate3d(-2%,3%,0) scale(1.03);background-position:35% 100%}
+}
+
+/* Nonaktifkan semua efek latar belakang pada tema Lock In & reduced motion */
+body.lock .bg-tone-cycle,
+body.lock .bg-diagonal-ray,
+body.lock .bg-wave,
+.no-motion .bg-tone-cycle,
+.no-motion .bg-diagonal-ray,
+.no-motion .bg-wave{display:none}
+.no-motion *, .no-motion *:before,.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion: reduce){
+  .bg-tone-cycle,.bg-diagonal-ray,.bg-wave{display:none}
+  *{animation:none!important;transition:none!important}
+}
+
+.topbar{width:100%;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,84px);border-bottom:1px solid var(--line);position:relative;z-index:2;background:rgba(9,10,12,.68);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.brand-mini{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.3px;display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;padding:0;cursor:pointer}
+.brand-mini:hover{color:var(--text)}
+.menu-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:20px;cursor:pointer;margin-left:auto}
+main{width:min(1000px,88%);margin:64px auto 36px;position:relative;z-index:1}
+
+/* Eyebrow dengan animasi bergulir tiap 5 detik + ruang mahkota */
+.eyebrow{font-size:11px;letter-spacing:2.2px;color:var(--muted);text-transform:uppercase;margin-bottom:15px;min-height:30px;padding-top:12px;overflow:visible;position:relative;display:flex;align-items:center}
+.eyebrow-text{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;will-change:transform,opacity;line-height:1.3}
+.eyebrow-text.roll-out{animation:eyebrowRollOut .36s cubic-bezier(.4,0,.2,1) forwards}
+.eyebrow-text.roll-in{animation:eyebrowRollIn .42s cubic-bezier(.22,1,.36,1) forwards}
+
+@keyframes eyebrowRollOut{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-110%);opacity:0}
+}
+@keyframes eyebrowRollIn{
+  from{transform:translateY(110%);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+/* Badge inline untuk eyebrow */
+.eyebrow-inline-badges{display:inline-flex;align-items:center;gap:6px;letter-spacing:.4px;text-transform:none;vertical-align:middle}
+.eyebrow-verified{width:14px;height:14px;flex-shrink:0;filter:drop-shadow(0 0 4px rgba(29,155,240,.45))}
+.eyebrow-dev-badge{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#faf5ff;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(192,132,252,.65);border:1px solid rgba(192,132,252,.55);overflow:hidden;isolation:isolate;box-shadow:0 0 8px rgba(168,85,247,.5),0 0 16px rgba(126,34,206,.35);animation:devBadgeGlow 2.2s ease-in-out infinite alternate}
+.eyebrow-dev-badge::before{content:'';position:absolute;left:50%;top:50%;width:240%;aspect-ratio:1;z-index:-1;background:conic-gradient(from 0deg,#08060c 0deg,#3b0764 65deg,#9333ea 130deg,#c084fc 165deg,#08060c 215deg,#581c87 285deg,#a855f7 330deg,#08060c 360deg);transform:translate(-50%,-50%) rotate(0deg);animation:devBadgeSpin 3.2s linear infinite}
+
+/* Badge "Best of math" kuning-hitam berotasi dengan mahkota di atas */
+.math-king-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-left:2px;vertical-align:middle}
+.math-crown{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:14px;height:11px;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.85)) drop-shadow(0 0 5px rgba(250,204,21,.75))}
+.best-math-badge{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:none;color:#fef08a;text-shadow:0 1px 2px rgba(0,0,0,.95);border:1px solid rgba(250,204,21,.7);overflow:hidden;isolation:isolate;box-shadow:0 0 8px rgba(250,204,21,.45),0 0 14px rgba(234,179,8,.25)}
+.best-math-badge::before{content:'';position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;z-index:-1;background:conic-gradient(from 0deg,#09090b 0deg,#eab308 60deg,#fef08a 105deg,#09090b 165deg,#facc15 235deg,#fef08a 285deg,#09090b 360deg);transform:translate(-50%,-50%) rotate(0deg);animation:mathBadgeSpin 3.4s linear infinite}
+
+@keyframes mathBadgeSpin{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-2.4px;line-height:1.08;margin:0 0 46px;font-weight:650}
+.section-heading{font-size:15px;font-weight:600;text-align:center;border:1px solid var(--line);border-radius:0;padding:17px 19px;margin-bottom:18px;background:rgba(20,22,26,.72)}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.subject{min-height:116px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:22px;display:flex;align-items:flex-end;justify-content:space-between;color:var(--text);font-size:15px;font-weight:550;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.subject:hover{transform:translateY(-3px);border-color:#555c66}
+.subject-sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:6px}
+.arrow{color:var(--muted);font-size:18px}
+
+/* Panel Interaktif Kisi-Kisi */
+.kisi-view{display:none;animation:fadeInPanel .25s ease}
+.kisi-view.active{display:block}
+@keyframes fadeInPanel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.kisi-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,background .2s}
+.back-btn:hover{border-color:#555c66;background:var(--panel2)}
+.kisi-title-wrap h2{margin:0;font-size:clamp(24px,3.6vw,34px);letter-spacing:-1px}
+.kisi-meta{font-size:12px;color:var(--muted);margin-top:4px}
+
+.toolbar{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;margin-bottom:14px}
+.search-input,.filter-select,.reset-btn{padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:13px}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus,.filter-select:focus{outline:none;border-color:#687280}
+.reset-btn{cursor:pointer;background:var(--panel2);color:var(--muted);transition:color .2s,border-color .2s}
+.reset-btn:hover{color:var(--text);border-color:#555c66}
+
+.tabs-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tab-group{display:flex;flex-wrap:wrap;gap:8px}
+.tab-pill{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:.18s}
+.tab-pill:hover{color:var(--text);border-color:#555c66}
+.tab-pill.active{background:var(--panel2);color:var(--text);border-color:var(--accent)}
+.progress-pill{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+
+.kisi-list{display:flex;flex-direction:column;gap:10px}
+.kisi-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,opacity .2s}
+.kisi-card:hover{border-color:#49505a}
+.kisi-card.done{opacity:.68}
+.kisi-check{margin-top:2px;width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.kisi-body{flex:1;min-width:0}
+.kisi-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.badge{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted)}
+.badge.materi{color:var(--text);border-color:rgba(217,221,226,.25)}
+.kisi-indikator{font-size:14px;line-height:1.55;color:var(--text);margin:0}
+.kisi-sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.45}
+.empty-state{text-align:center;padding:36px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px}
+
+/* Menyatu di pojok kanan paling bawah halaman */
+.beta-note{margin-top:auto;align-self:flex-end;padding:12px 14px 8px;position:relative;z-index:1;font-size:11px;line-height:1.2;color:var(--muted);opacity:.72;pointer-events:none;text-align:right;max-width:100%}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.25s;z-index:5}
+.overlay.show{opacity:1;visibility:visible}
+
+/* Menu Kiri (Sidebar utama) */
+.sidebar{position:fixed;z-index:6;inset:0 auto 0 0;width:min(320px,86vw);background:var(--panel);border-right:1px solid var(--line);padding:25px 20px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(-102%);transition:transform .28s ease}
+.sidebar.open{transform:translateX(0)}
+
+/* Menu Kanan (Dev Patch, tampilan seperti menu biasa di sisi kanan) */
+.dev-sidebar{position:fixed;z-index:7;inset:0 0 0 auto;width:min(320px,86vw);background:var(--panel);border-left:1px solid var(--line);padding:25px 20px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(102%);transition:transform .28s ease}
+.dev-sidebar.open{transform:translateX(0)}
+.dev-patch-body{margin-top:18px;display:flex;flex-direction:column}
+.dev-patch-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.dev-patch-label{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dev-patch-name{font-size:15px;font-weight:650;color:var(--text)}
+.dev-patch-msg{font-size:14px;line-height:1.5;color:var(--text);opacity:.9;margin-top:8px}
+.dev-patch-author{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:5px 3px 28px;border-bottom:1px solid var(--line);font-weight:650}
+.close-btn{border:0;background:transparent;color:var(--muted);font-size:25px;cursor:pointer}
+.nav-item,.theme-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font:inherit;cursor:pointer;margin-top:12px}
+.nav-item.active,.theme-toggle:hover,.nav-item:hover{background:var(--panel2);border-color:var(--line)}
+.side-bottom{margin-top:auto;padding-top:16px}
+
+/* Animasi slide & scroll untuk menu Tema */
+.theme-panel{max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);border:1px solid transparent;background:var(--panel2);border-radius:12px;padding:0 8px;margin-top:0;pointer-events:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent;transition:max-height .32s cubic-bezier(.22,1,.36,1),opacity .24s ease,transform .32s cubic-bezier(.22,1,.36,1),padding .32s cubic-bezier(.22,1,.36,1),margin-top .32s cubic-bezier(.22,1,.36,1),border-color .24s ease}
+.theme-panel.show{max-height:116px;opacity:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateY(0);border-color:var(--line);padding:8px;margin-top:8px;pointer-events:auto}
+.theme-panel::-webkit-scrollbar{width:5px}
+.theme-panel::-webkit-scrollbar-track{background:transparent}
+.theme-panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+
+.theme-option{width:100%;border:0;background:transparent;color:var(--text);padding:11px 10px;text-align:left;border-radius:8px;display:flex;justify-content:space-between;cursor:pointer;font:inherit;transition:background .18s ease}
+.theme-option:hover,.theme-option.selected{background:rgba(128,135,145,.16)}
+
+/* Animasi slide untuk Kredit + Font rpip + Badge Verified & DEV */
+.credit{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+.credit-content{max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);color:var(--muted);font-size:13px;padding:0 14px;margin-top:0;pointer-events:none;transition:max-height .32s cubic-bezier(.22,1,.36,1),opacity .24s ease,transform .32s cubic-bezier(.22,1,.36,1),padding .32s cubic-bezier(.22,1,.36,1),margin-top .32s cubic-bezier(.22,1,.36,1)}
+.credit-content.show{max-height:76px;opacity:1;transform:translateY(0);padding:12px 14px;margin-top:4px;pointer-events:auto}
+.credit-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.credit-name{font-family:'Syne','Avenir Next','Segoe UI',system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:.4px;color:var(--text);line-height:1}
+.verified-badge{width:15px;height:15px;flex-shrink:0;filter:drop-shadow(0 0 4px rgba(29,155,240,.45))}
+.dev-badge{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.9px;color:#faf5ff;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(192,132,252,.65);border:1px solid rgba(192,132,252,.55);overflow:hidden;isolation:isolate;box-shadow:0 0 8px rgba(168,85,247,.5),0 0 16px rgba(126,34,206,.35);animation:devBadgeGlow 2.2s ease-in-out infinite alternate}
+.dev-badge::before{content:'';position:absolute;left:50%;top:50%;width:240%;aspect-ratio:1;z-index:-1;background:conic-gradient(from 0deg,#08060c 0deg,#3b0764 65deg,#9333ea 130deg,#c084fc 165deg,#08060c 215deg,#581c87 285deg,#a855f7 330deg,#08060c 360deg);transform:translate(-50%,-50%) rotate(0deg);animation:devBadgeSpin 3.2s linear infinite}
+
+@keyframes devBadgeSpin{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@keyframes devBadgeGlow{
+  0%{box-shadow:0 0 7px rgba(168,85,247,.42),0 0 14px rgba(107,33,168,.28);border-color:rgba(168,85,247,.48)}
+  100%{box-shadow:0 0 12px rgba(192,132,252,.82),0 0 24px rgba(147,51,234,.55);border-color:rgba(216,180,254,.85)}
+}
+
+/* Tema Green Mantis */
+body.green{--bg:#07110c;--panel:#0d1911;--panel2:#122319;--text:#e8f4eb;--muted:#91a99a;--line:#243b2b;--glow:rgba(58,190,105,.24);--wave1:rgba(58,190,105,.18);--wave2:rgba(28,145,82,.14);--wave3:rgba(95,210,130,.1);--tone-dark:rgba(7,17,12,.92);--tone-light:rgba(72,178,112,.28);--ray-sharp:rgba(120,235,155,.28);--ray-soft:rgba(58,190,105,.12)}
+body.green .topbar{background:rgba(7,17,12,.72)}
+
+/* Tema Lock In (polos tanpa garis grid, tanpa sinar diagonal, gelombang, maupun siklus gelap-terang) */
+body.lock{--bg:#0d0f12;--panel:#14171b;--panel2:#191d22;--text:#e7e9ec;--muted:#9299a2;--line:#2b3037;--glow:transparent;--wave1:transparent;--wave2:transparent;--wave3:transparent;--tone-dark:transparent;--tone-light:transparent;--ray-sharp:transparent;--ray-soft:transparent;background-image:none}
+
+@media(max-width:760px){
+  .toolbar{grid-template-columns:1fr}
+}
+@media(max-width:700px){main{margin-top:48px}.subjects{grid-template-columns:1fr 1fr}.subject{min-height:100px;padding:17px}h1{margin-bottom:36px}}
+@media(max-width:440px){.subjects{grid-template-columns:1fr}.subject{min-height:82px}.beta-note{font-size:10px;padding:10px 10px 6px}}
+</style>
+</head>
+<body class="default">
+<div class="bg-tone-cycle" aria-hidden="true"></div>
+<div class="bg-diagonal-ray" id="diagonalRay" aria-hidden="true"></div>
+<div class="bg-wave" aria-hidden="true"></div>
+<header class="topbar">
+  <button class="brand-mini" id="topHomeBtn" type="button">Kisi kisi yez <span id="topActiveMapel"></span></button>
+  <button class="menu-btn" id="menuOpen" aria-label="Buka menu">☰</button>
+</header>
+<main>
+  <!-- Beranda Pilihan Mata Pelajaran -->
+  <div id="homeView">
+    <div class="eyebrow"><span class="eyebrow-text" id="eyebrowText">Loading text for 5 sec. . .</span></div>
+    <h1>Kisi kisi yez</h1>
+
+    <div class="section-heading">Pilih mata pelajaran</div>
+    <section class="subjects">
+      <button class="subject" type="button" onclick="openSubject('Matematika')">
+        <div>Matematika<span class="subject-sub">42 Indikator · ASAS Kelas VIII</span></div>
+        <span class="arrow">↗</span>
+      </button>
+      <button class="subject" type="button" onclick="openSubject('Bahasa Indonesia')">
+        <div>Bahasa Indonesia<span class="subject-sub">10 Indikator · Artikel &amp; Resensi</span></div>
+        <span class="arrow">↗</span>
+      </button>
+      <button class="subject" type="button" onclick="openSubject('Bahasa Arab')">
+        <div>Bahasa Arab<span class="subject-sub">50 Indikator · ASAS 1 Kelas VIII</span></div>
+        <span class="arrow">↗</span>
+      </button>
+      <button class="subject" type="button" onclick="openSubject('IPA')">
+        <div>IPA<span class="subject-sub">16 Indikator · Fisika &amp; Materi Kelas VIII</span></div>
+        <span class="arrow">↗</span>
+      </button>
+      <button class="subject" type="button" onclick="openSubject('IPS')">
+        <div>IPS<span class="subject-sub">50 Indikator · PG &amp; Uraian</span></div>
+        <span class="arrow">↗</span>
+      </button>
+      <button class="subject" type="button" onclick="openSubject('PPKn')">
+        <div>PPKn<span class="subject-sub">50 Indikator · PG &amp; Uraian</span></div>
+        <span class="arrow">↗</span>
+      </button>
+    </section>
+  </div>
+
+  <!-- Tampilan Interaktif Kisi-Kisi Per Mata Pelajaran -->
+  <section class="kisi-view" id="kisiView" aria-live="polite">
+    <div class="kisi-top">
+      <div>
+        <button class="back-btn" type="button" id="backToHomeBtn">← Kembali ke Daftar Mapel</button>
+        <div class="kisi-title-wrap" style="margin-top:12px">
+          <h2 id="kisiTitle">Mata Pelajaran</h2>
+          <div class="kisi-meta" id="kisiMeta"></div>
+        </div>
+      </div>
+      <div class="progress-pill" id="kisiProgress">Dipelajari: 0 / 0</div>
+    </div>
+
+    <div class="toolbar">
+      <input class="search-input" type="search" id="kisiSearch" placeholder="Cari materi pokok, indikator, atau nomor soal...">
+      <select class="filter-select" id="kisiMateriFilter" aria-label="Filter berdasarkan materi pokok">
+        <option value="ALL">Semua Materi Pokok</option>
+      </select>
+      <button class="reset-btn" type="button" id="resetFiltersBtn">Reset Filter</button>
+    </div>
+
+    <div class="tabs-row">
+      <div class="tab-group" id="kisiTypeTabs"></div>
+      <div class="tab-group">
+        <button class="tab-pill active" type="button" data-status="ALL">Semua</button>
+        <button class="tab-pill" type="button" data-status="UNCHECKED">Belum</button>
+        <button class="tab-pill" type="button" data-status="CHECKED">Selesai</button>
+      </div>
+    </div>
+
+    <div class="kisi-list" id="kisiList"></div>
+  </section>
+</main>
+
+<div class="beta-note" aria-hidden="true">Still beta open first on 30/11/2026 -will be fixed next patch</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- Menu Utama di Kiri -->
+<aside class="sidebar" id="sidebar" aria-label="Menu">
+  <div class="side-head"><span>Menu</span><button class="close-btn" id="menuClose" aria-label="Tutup menu">×</button></div>
+  <button class="nav-item active" id="navDashboard">Dashboard <span>↗</span></button>
+  <button class="nav-item" id="devPatchBtn" aria-expanded="false" aria-controls="devPatchMenu">Dev Patch <span>↗</span></button>
+  <button class="theme-toggle" id="themeToggle" aria-expanded="false" aria-controls="themePanel">Tema <span id="themeChevron">＋</span></button>
+  <div class="theme-panel" id="themePanel">
+    <button class="theme-option selected" data-theme="default">Default <span>✓</span></button>
+    <button class="theme-option" data-theme="green">Green Mantis <span></span></button>
+    <button class="theme-option" data-theme="lock">Lock In <span></span></button>
+  </div>
+  <div class="side-bottom">
+    <div class="credit">
+      <button class="nav-item" id="creditToggle" aria-expanded="false" aria-controls="creditContent">Kredit <span id="creditChevron">＋</span></button>
+      <div class="credit-content" id="creditContent">
+        <span class="credit-row">
+          <span>By:</span>
+          <span class="credit-name">rpip</span>
+          <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Verified" role="img">
+            <path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
+            <path fill="#fff" d="M10.54 16.2L6.8 12.46l1.41-1.42 2.33 2.33 5.25-5.25 1.41 1.42z"/>
+          </svg>
+          <span class="dev-badge">DEV</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Menu Dev Patch di Kanan -->
+<aside class="dev-sidebar" id="devPatchMenu" aria-label="Dev Patch" aria-hidden="true">
+  <div class="side-head"><span>Dev Patch</span><button class="close-btn" id="devPatchClose" aria-label="Tutup Dev Patch">×</button></div>
+  <div class="dev-patch-body">
+    <div class="dev-patch-card">
+      <div class="dev-patch-label">Patch:</div>
+      <div class="dev-patch-name">Fix 20:38 [30/11/2026]</div>
+      <div class="dev-patch-msg">"Hotfix animation bug."</div>
+      <div class="dev-patch-author">
+        <span class="credit-row">
+          <span>Dev:</span>
+          <span class="credit-name">rpip</span>
+          <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Verified" role="img">
+            <path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
+            <path fill="#fff" d="M10.54 16.2L6.8 12.46l1.41-1.42 2.33 2.33 5.25-5.25 1.41 1.42z"/>
+          </svg>
+          <span class="dev-badge">DEV</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="dev-patch-body">
+    <div class="dev-patch-card">
+      <div class="dev-patch-label">Patch:</div>
+      <div class="dev-patch-name">Web Launch 30/11/2025</div>
+      <div class="dev-patch-msg">"Hope yall love this."</div>
+      <div class="dev-patch-author">
+        <span class="credit-row">
+          <span>Dev:</span>
+          <span class="credit-name">rpip</span>
+          <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Verified" role="img">
+            <path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
+            <path fill="#fff" d="M10.54 16.2L6.8 12.46l1.41-1.42 2.33 2.33 5.25-5.25 1.41 1.42z"/>
+          </svg>
+          <span class="dev-badge">DEV</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay');
+const diagonalRay=document.getElementById('diagonalRay');
+const RAY_CYCLE_MS=12000;
+let rayStartTime=performance.now();
+
+try{
+  const prevOffset=Number(localStorage.getItem('kisi-yez-ray-offset')||'0');
+  if(!Number.isNaN(prevOffset)&&prevOffset>0){
+    const offset=prevOffset%RAY_CYCLE_MS;
+    rayStartTime=performance.now()-offset;
+    diagonalRay.style.setProperty('--ray-delay',`-${(offset/1000).toFixed(3)}s`);
+  }
+}catch(e){}
+
+function saveRayOffset(){
+  const elapsed=((performance.now()-rayStartTime)%RAY_CYCLE_MS+RAY_CYCLE_MS)%RAY_CYCLE_MS;
+  diagonalRay.style.setProperty('--ray-delay',`-${(elapsed/1000).toFixed(3)}s`);
+  try{localStorage.setItem('kisi-yez-ray-offset',String(Math.round(elapsed)))}catch(e){}
+}
+
+window.addEventListener('beforeunload',saveRayOffset);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRayOffset();});
+
+/* Teks bergulir setiap 5 detik */
+const eyebrowEl=document.getElementById('eyebrowText');
+const VERIFIED_SVG=`<svg class="eyebrow-verified" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path fill="#fff" d="M10.54 16.2L6.8 12.46l1.41-1.42 2.33 2.33 5.25-5.25 1.41 1.42z"/></svg>`;
+const RAPIP_BADGES=`<span class="eyebrow-inline-badges">${VERIFIED_SVG}<span class="eyebrow-dev-badge">DEV</span></span>`;
+const HABIBI_MATH_BADGE=`<span class="math-king-wrap"><svg class="math-crown" viewBox="0 0 24 18" aria-hidden="true"><path fill="#facc15" stroke="#eab308" stroke-width="1.2" stroke-linejoin="round" d="M2 15L4.2 4.5l5.4 5.2L12 3l2.4 6.7 5.4-5.2L22 15H2z"/><circle cx="12" cy="2" r="1.4" fill="#fef08a"/><circle cx="3.8" cy="3.6" r="1.2" fill="#fef08a"/><circle cx="20.2" cy="3.6" r="1.2" fill="#fef08a"/></svg><span class="best-math-badge">Best of math</span></span>`;
+
+const eyebrowPhrases=[
+  `LOADING TEXT. . .`,
+  `terpercaya 67% ~ rapip ${RAPIP_BADGES}`,
+  `The best kisi kisi ~ Habibi ${HABIBI_MATH_BADGE}`,
+  'Kisi2 for free',
+  'nvm',
+  'Loading. . .',
+  'yez',
+  'Adios'
+];
+let eyebrowIndex=0;
+
+function setEyebrowContent(html){
+  eyebrowEl.innerHTML=html;
+}
+
+setEyebrowContent(eyebrowPhrases[0]);
+
+setInterval(()=>{
+  eyebrowIndex=(eyebrowIndex+1)%eyebrowPhrases.length;
+  eyebrowEl.classList.remove('roll-in');
+  eyebrowEl.classList.add('roll-out');
+  setTimeout(()=>{
+    setEyebrowContent(eyebrowPhrases[eyebrowIndex]);
+    eyebrowEl.classList.remove('roll-out');
+    void eyebrowEl.offsetWidth;
+    eyebrowEl.classList.add('roll-in');
+  },340);
+},5000);
+
+const devPatchMenu=document.getElementById('devPatchMenu');
+const devPatchBtn=document.getElementById('devPatchBtn');
+const navDashboard=document.getElementById('navDashboard');
+
+function setDevPatch(open){
+  devPatchMenu.classList.toggle('open',open);
+  devPatchMenu.setAttribute('aria-hidden',String(!open));
+  devPatchBtn.setAttribute('aria-expanded',String(open));
+  devPatchBtn.classList.toggle('active',open);
+  navDashboard.classList.toggle('active',!open);
+}
+
+function setMenu(open){
+  sidebar.classList.toggle('open',open);
+  overlay.classList.toggle('show',open);
+  if(!open)setDevPatch(false);
+}
+
+document.getElementById('menuOpen').addEventListener('click',()=>setMenu(true));
+document.getElementById('menuClose').addEventListener('click',()=>setMenu(false));
+overlay.addEventListener('click',()=>setMenu(false));
+
+navDashboard.addEventListener('click',()=>{
+  setMenu(false);
+  goHome();
+});
+
+devPatchBtn.addEventListener('click',()=>{
+  const isOpen=devPatchMenu.classList.contains('open');
+  setDevPatch(!isOpen);
+});
+
+document.getElementById('devPatchClose').addEventListener('click',()=>setDevPatch(false));
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')setMenu(false);
+});
+
+const themeToggle=document.getElementById('themeToggle');
+const themePanel=document.getElementById('themePanel');
+themeToggle.addEventListener('click',()=>{
+ const isOpen=themePanel.classList.toggle('show');
+ themeToggle.setAttribute('aria-expanded',String(isOpen));
+ document.getElementById('themeChevron').textContent=isOpen?'−':'＋';
+});
+
+function applyTheme(theme){
+ saveRayOffset();
+ document.body.classList.remove('green','lock','no-motion');
+ if(theme==='green')document.body.classList.add('green');
+ if(theme==='lock')document.body.classList.add('lock','no-motion');
+ document.querySelectorAll('.theme-option').forEach(b=>{
+   const active=b.dataset.theme===theme;b.classList.toggle('selected',active);
+   b.querySelector('span').textContent=active?'✓':'';
+ });
+ try{localStorage.setItem('kisi-yez-theme',theme)}catch(e){}
+}
+document.querySelectorAll('.theme-option').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.theme)));
+
+const creditToggle=document.getElementById('creditToggle');
+creditToggle.addEventListener('click',()=>{
+ const content=document.getElementById('creditContent');
+ const isOpen=content.classList.toggle('show');
+ creditToggle.setAttribute('aria-expanded',String(isOpen));
+ document.getElementById('creditChevron').textContent=isOpen?'−':'＋';
+});
+
+try{applyTheme(localStorage.getItem('kisi-yez-theme')||'default')}catch(e){applyTheme('default')}
+
+/* ===================== DATA KISI-KISI INTERAKTIF ===================== */
+const KISI_DATA = {
+  "Matematika": {
+    meta: "ASAS Matematika Kelas VIII · 42 Indikator Soal",
+    tabs: [
+      { id: "ALL", label: "Semua Indikator (42)" },
+      { id: "Pola Bilangan", label: "Pola Bilangan" },
+      { id: "Relasi dan Fungsi", label: "Relasi & Fungsi" },
+      { id: "Persamaan Garis Lurus", label: "Persamaan Garis Lurus" },
+      { id: "SPLDV", label: "SPLDV" }
+    ],
+    items: [
+      { id: "mtk-1", no: "1", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu mengidentifikasi jenis pola bilangan dari barisan yang diberikan." },
+      { id: "mtk-2", no: "2", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan rumus suku ke-n pola bilangan persegi panjang." },
+      { id: "mtk-3", no: "3", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan suku ke-n pada pola bilangan persegi jika diketahui jumlah keramiknya." },
+      { id: "mtk-4", no: "4", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan baris ke-n pada pola segitiga Pascal jika diketahui jumlah bilangannya." },
+      { id: "mtk-5", no: "5", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan suku-suku yang belum diketahui pada barisan Fibonacci dan menghitung nilai operasinya." },
+      { id: "mtk-6", no: "6", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan rumus suku ke-n dari barisan aritmatika yang diberikan." },
+      { id: "mtk-7", no: "7", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual yang berkaitan dengan barisan aritmatika." },
+      { id: "mtk-8", no: "8", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan nilai n dari suku ke-n pola bilangan segitiga." },
+      { id: "mtk-9", no: "9", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan dua suku berikutnya dari pola bilangan segitiga." },
+      { id: "mtk-10", no: "10", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual yang berkaitan dengan barisan Fibonacci." },
+      { id: "mtk-11", no: "11", type: "Pola Bilangan", materi: "Pola Bilangan", indikator: "Peserta didik mampu menentukan selisih dua suku tertentu pada pola bilangan genap." },
+      { id: "mtk-12", no: "12", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu mengidentifikasi cara-cara penyajian relasi." },
+      { id: "mtk-13", no: "13", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menentukan banyaknya pemetaan yang mungkin dari dua himpunan." },
+      { id: "mtk-14", no: "14", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menentukan bayangan dari suatu nilai pada fungsi linear." },
+      { id: "mtk-15", no: "15", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menentukan nilai fungsi jika diketahui nilai fungsi lainnya." },
+      { id: "mtk-16", no: "16", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menentukan rumus fungsi linear dari dua nilai fungsi yang diketahui." },
+      { id: "mtk-17", no: "17", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menentukan nilai variabel jika diketahui nilai fungsinya." },
+      { id: "mtk-18", no: "18", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menentukan nilai a + b dari fungsi linear f(x) = ax + b." },
+      { id: "mtk-19", no: "19", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu membedakan konsep relasi, fungsi, dan korespondensi satu-satu." },
+      { id: "mtk-20", no: "20", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menentukan daerah hasil (range) dari suatu fungsi dengan domain tertentu." },
+      { id: "mtk-21", no: "21", type: "Relasi dan Fungsi", materi: "Relasi dan Fungsi", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual yang berkaitan dengan fungsi linear." },
+      { id: "mtk-22", no: "22", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan persamaan garis lurus yang memotong sumbu koordinat." },
+      { id: "mtk-23", no: "23", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan gradien dan konstanta persamaan garis yang melalui dua titik." },
+      { id: "mtk-24", no: "24", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan persamaan garis yang melalui satu titik dengan gradien tertentu." },
+      { id: "mtk-25", no: "25", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan persamaan garis lurus yang melalui dua titik." },
+      { id: "mtk-26", no: "26", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan gradien dari persamaan garis bentuk ax + by + c = 0." },
+      { id: "mtk-27", no: "27", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan titik potong dua garis dan menghitung nilai aljabarnya." },
+      { id: "mtk-28", no: "28", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan persamaan garis yang melalui suatu titik dan sejajar dengan garis lain." },
+      { id: "mtk-29", no: "29", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan persamaan garis yang melalui suatu titik dan tegak lurus dengan garis lain." },
+      { id: "mtk-30", no: "30", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu mengidentifikasi pasangan garis yang saling sejajar berdasarkan gradiennya." },
+      { id: "mtk-31", no: "31", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu mengidentifikasi pasangan garis yang saling sejajar berdasarkan gradiennya." },
+      { id: "mtk-32", no: "32", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan gradien dari sebuah persamaan." },
+      { id: "mtk-33", no: "33", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menentukan nilai variabel dari sistem persamaan linear dua variabel." },
+      { id: "mtk-34", no: "34", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menentukan nilai bentuk aljabar dari penyelesaian SPLDV." },
+      { id: "mtk-35", no: "35", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual yang berkaitan dengan SPLDV." },
+      { id: "mtk-36", no: "36", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menentukan himpunan penyelesaian dari SPLDV." },
+      { id: "mtk-37", no: "37", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual tentang harga barang menggunakan SPLDV." },
+      { id: "mtk-38", no: "38", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menentukan nilai bentuk aljabar dari penyelesaian SPLDV." },
+      { id: "mtk-39", no: "39", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual tentang pembelian alat tulis menggunakan SPLDV." },
+      { id: "mtk-40", no: "40", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual tentang pembelian makanan menggunakan SPLDV." },
+      { id: "mtk-41", no: "41", type: "Persamaan Garis Lurus", materi: "Persamaan Garis Lurus", indikator: "Peserta didik mampu menentukan hubungan dua garis (sejajar atau tegak lurus) berdasarkan gradiennya." },
+      { id: "mtk-42", no: "42", type: "SPLDV", materi: "SPLDV", indikator: "Peserta didik mampu menyelesaikan masalah kontekstual yang berkaitan dengan sistem persamaan linear dua variabel." }
+    ]
+  },
+
+  "Bahasa Indonesia": {
+    meta: "ASAS Bahasa Indonesia Kelas VIII · Teks Artikel Ilmiah Populer & Teks Resensi/Ulasan",
+    tabs: [
+      { id: "ALL", label: "Semua Materi (10)" },
+      { id: "Artikel Ilmiah Populer", label: "Teks Artikel Ilmiah Populer (5)" },
+      { id: "Resensi / Ulasan", label: "Teks Resensi / Ulasan (5)" }
+    ],
+    items: [
+      { id: "bin-1", no: "1", type: "Artikel Ilmiah Populer", materi: "Pengertian teks Artikel Ilmiah Populer", indikator: "Menjelaskan pengertian teks Artikel Ilmiah Populer." },
+      { id: "bin-2", no: "2", type: "Artikel Ilmiah Populer", materi: "Ciri-Ciri Artikel Ilmiah Populer", indikator: "Menentukan Ciri-Ciri Artikel Ilmiah Populer." },
+      { id: "bin-3", no: "3", type: "Artikel Ilmiah Populer", materi: "Fakta dan Opini", indikator: "Membedakan kalimat fakta dan opini." },
+      { id: "bin-4", no: "4", type: "Artikel Ilmiah Populer", materi: "Struktur Artikel Ilmiah Populer", indikator: "Menentukan bagian judul, pendahuluan, isi, dan penutup." },
+      { id: "bin-5", no: "5", type: "Artikel Ilmiah Populer", materi: "Ciri Kebahasaan Artikel Ilmiah Populer", indikator: "Menentukan Ciri kebahasaan Artikel Ilmiah Populer." },
+      { id: "bin-6", no: "1", type: "Resensi / Ulasan", materi: "Pengertian teks resensi", indikator: "Menjelaskan pengertian teks resensi." },
+      { id: "bin-7", no: "2", type: "Resensi / Ulasan", materi: "Metode SQ3R", indikator: "Membedakan SQ3R: Survey, Question, Read, Recall, Review." },
+      { id: "bin-8", no: "3", type: "Resensi / Ulasan", materi: "Struktur Resensi Buku Fiksi", indikator: "Menentukan bagian identitas buku, orientasi, sinopsis, analisis, dan evaluasi (kekurangan dan kelebihan)." },
+      { id: "bin-9", no: "4", type: "Resensi / Ulasan", materi: "Ciri Kebahasaan Teks Resensi", indikator: "Menentukan konjungsi penerang, konjungsi temporal, konjungsi penyebaban, serta pernyataan berupa saran atau pendapat." },
+      { id: "bin-10", no: "5", type: "Resensi / Ulasan", materi: "Sinopsis", indikator: "Menulis sinopsis dari buku fiksi yang sudah dibaca." }
+    ]
+  },
+
+  "Bahasa Arab": {
+    meta: "Kisi-Kisi ASAS 1 Bahasa Arab Kelas VIII · Tahun 2026–2027 (No. 1–50)",
+    tabs: [
+      { id: "ALL", label: "Semua Soal (50)" },
+      { id: "السَّاعَةُ", label: "السَّاعَةُ (Waktu)" },
+      { id: "يَوْمِيَّاتُنَا", label: "يَوْمِيَّاتُنَا (Harian)" },
+      { id: "الْهِوَايَةُ", label: "الْهِوَايَةُ (Hobi)" },
+      { id: "STRUKTUR", label: "Jumlah Fi'liyyah / Ismiyyah / Mudhori'" }
+    ],
+    items: [
+      { id: "bar-1", no: "1", type: "STRUKTUR", materi: "الْجُمْلَةُ الْفِعْلِيَّةُ", indikator: "Disajikan empat pilihan kalimat, peserta didik dapat menentukan kalimat yang termasuk jumlah fi'liyyah dengan tepat.", sub: "CP: Memahami struktur kalimat bahasa Arab · TP: 3.5 Memahami kaidah jumlah fi'liyyah" },
+      { id: "bar-2", no: "2", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan keterangan waktu dalam bahasa Indonesia (Jam 05.30), peserta didik dapat menerjemahkannya ke dalam bahasa Arab dengan benar.", sub: "CP: Memahami ungkapan waktu dalam bahasa Arab · TP: 3.1" },
+      { id: "bar-3", no: "3", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan keterangan waktu dalam bahasa Indonesia (Pada jam 02.20), peserta didik dapat menerjemahkannya ke dalam bahasa Arab dengan benar.", sub: "CP: Memahami ungkapan waktu dalam bahasa Arab · TP: 3.1" },
+      { id: "bar-4", no: "4", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan keterangan waktu dalam bahasa Indonesia (Jam 08.45), peserta didik dapat menerjemahkan menggunakan konsep illā (kurang) dengan benar.", sub: "CP: Memahami ungkapan waktu dalam bahasa Arab · TP: 3.1" },
+      { id: "bar-5", no: "5", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan ungkapan waktu dalam bahasa Arab (السَّاعَةُ الْعَاشِرَةُ إِلَّا رُبْعًا), peserta didik dapat menerjemahkannya ke dalam bahasa Indonesia.", sub: "CP: Memahami ungkapan waktu dalam bahasa Arab · TP: 3.1" },
+      { id: "bar-6", no: "6", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan teks percakapan antara Ahmad dan Ali, peserta didik dapat menentukan informasi tersurat mengenai hobi Ali.", sub: "CP: Memahami teks percakapan tentang hobi · TP: 3.3" },
+      { id: "bar-7", no: "7", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan teks percakapan antara Ahmad dan Ali, peserta didik dapat menentukan informasi tersurat mengenai hobi Ahmad.", sub: "CP: Memahami teks percakapan tentang hobi · TP: 3.3" },
+      { id: "bar-8", no: "8", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan teks percakapan tentang hobi, peserta didik dapat menentukan tempat Ahmad membaca buku.", sub: "CP: Memahami teks percakapan tentang hobi · TP: 3.3" },
+      { id: "bar-9", no: "9", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Peserta didik dapat menentukan kata hubung dalam bahasa Arab yang bermakna \"lebih\" pada penyebutan jam.", sub: "TP: 3.1 Memahami kaidah ungkapan waktu dalam bahasa Arab" },
+      { id: "bar-10", no: "10", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Peserta didik dapat menentukan kata hubung dalam bahasa Arab yang bermakna \"kurang\" pada penyebutan jam.", sub: "TP: 3.1 Memahami kaidah ungkapan waktu dalam bahasa Arab" },
+      { id: "bar-11", no: "11", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan ungkapan waktu berhuruf jar (فِي السَّاعَةِ الثَّالِثَةِ إِلَّا عَشْرًا), peserta didik dapat menerjemahkannya ke dalam bahasa Indonesia.", sub: "TP: 3.1 Memahami ungkapan waktu dalam bahasa Arab" },
+      { id: "bar-12", no: "12", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan ungkapan waktu tepat (السَّاعَةُ الثَّالِثَةُ), peserta didik dapat menerjemahkannya ke dalam bahasa Indonesia dengan benar.", sub: "TP: 3.1 Memahami ungkapan waktu dalam bahasa Arab" },
+      { id: "bar-13", no: "13", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan jawaban tentang waktu saat ini, peserta didik dapat menentukan kalimat tanya yang tepat untuk melengkapinya.", sub: "TP: 3.1 Mempraktikkan kalimat tanya terkait waktu" },
+      { id: "bar-14", no: "14", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Disajikan kalimat rumpang tentang aktivitas pagi hari, peserta didik dapat melengkapinya dengan fi'il mudhori' yang tepat.", sub: "TP: 3.2 Memahami mufradat kegiatan sehari-hari" },
+      { id: "bar-15", no: "15", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Disajikan kalimat rumpang tentang waktu shalat pukul 04.30 pagi, peserta didik dapat melengkapinya dengan nama shalat yang tepat.", sub: "TP: 3.2 Memahami mufradat kegiatan sehari-hari" },
+      { id: "bar-16", no: "16", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan gambar olahraga bulutangkis, peserta didik dapat menentukan mufradat hobi dalam bahasa Arab yang sesuai.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-17", no: "17", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan gambar seseorang sedang memotret, peserta didik dapat menentukan mufradat hobi dalam bahasa Arab yang sesuai.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-18", no: "18", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan kalimat bahasa Arab yang memuat empat jenis hobi, peserta didik dapat menerjemahkan semuanya ke dalam bahasa Indonesia dengan tepat.", sub: "TP: 3.4 Menerjemahkan kalimat sederhana tentang hobi" },
+      { id: "bar-19", no: "19", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Disajikan kalimat aktivitas setelah makan malam, peserta didik dapat menentukan arti kata kerja (أَشَاهِدُ) dengan tepat.", sub: "TP: 3.2 Memahami mufradat kegiatan sehari-hari" },
+      { id: "bar-20", no: "20", type: "STRUKTUR", materi: "الْجُمْلَةُ الْإِسْمِيَّةُ", indikator: "Disajikan kalimat jumlah fi'liyyah dengan dhamir mutakallim (أَجْلِسُ عَلَى الْكُرْسِيِّ), peserta didik dapat mengubahnya menjadi jumlah ismiyyah.", sub: "TP: 3.5 Mengubah jumlah fi'liyyah menjadi jumlah ismiyyah" },
+      { id: "bar-21", no: "21", type: "STRUKTUR", materi: "الْجُمْلَةُ الْإِسْمِيَّةُ", indikator: "Disajikan kalimat jumlah fi'liyyah dengan fa'il jamak (يُصَلُّوْنَ الْمُسْلِمُوْنَ فِي الْمَسْجِدِ), peserta didik dapat mengubahnya menjadi jumlah ismiyyah.", sub: "TP: 3.5 Mengubah jumlah fi'liyyah menjadi jumlah ismiyyah" },
+      { id: "bar-22", no: "22", type: "STRUKTUR", materi: "الْجُمْلَةُ الْإِسْمِيَّةُ", indikator: "Peserta didik dapat menentukan definisi yang tepat dari jumlah ismiyyah.", sub: "TP: 3.5 Memahami kaidah jumlah ismiyyah" },
+      { id: "bar-23", no: "23", type: "STRUKTUR", materi: "الْجُمْلَةُ الْفِعْلِيَّةُ", indikator: "Peserta didik dapat menentukan definisi yang tepat dari jumlah fi'liyyah.", sub: "TP: 3.5 Memahami kaidah jumlah fi'liyyah" },
+      { id: "bar-24", no: "24", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan dialog singkat tentang hobi, peserta didik dapat melengkapi kalimat jawaban dengan dhamir muttashil lil-mutakallim (هِوَايَتِي).", sub: "TP: 3.3 Penggunaan dhamir kepemilikan pada topik hobi" },
+      { id: "bar-25", no: "25", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan kalimat yang menyebutkan beberapa hobi, peserta didik dapat menentukan arti dari kata (التسوق) dengan benar.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-26", no: "26", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan kalimat yang menyebutkan beberapa hobi, peserta didik dapat menentukan arti dari kata (الرياضة) dengan benar.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-27", no: "27", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan kalimat bahasa Arab (يَذْهَبُ حَسَنٌ إِلَى الْمَلْعَبِ...), peserta didik dapat menerjemahkannya ke dalam bahasa Indonesia dengan benar.", sub: "TP: 3.4 Menerjemahkan kalimat sederhana bahasa Arab" },
+      { id: "bar-28", no: "28", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan gambar seseorang sedang mendengarkan musik, peserta didik dapat menentukan kalimat bahasa Arab yang sesuai.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-29", no: "29", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Disajikan gambar anak sedang merapikan perlengkapan sekolah ke dalam tas, peserta didik dapat menentukan kalimat yang sesuai.", sub: "TP: 3.2 Memahami mufradat kegiatan sehari-hari" },
+      { id: "bar-30", no: "30", type: "STRUKTUR", materi: "الْجُمْلَةُ الْإِسْمِيَّةُ", indikator: "Disajikan kalimat (الْأَوْلَادُ يَرْسُمُوْنَ الْمَنَاظِرَ الطَّبِيعِيَّةَ), peserta didik dapat mengidentifikasi jenis jumlah kalimat tersebut.", sub: "TP: 3.5 Mengidentifikasi jenis jumlah ismiyyah dan fi'liyyah" },
+      { id: "bar-31", no: "31", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan gambar anak sedang berenang, peserta didik dapat menentukan mufradat hobi dalam bahasa Arab yang sesuai.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-32", no: "32", type: "STRUKTUR", materi: "الْجُمْلَةُ الْإِسْمِيَّةُ", indikator: "Peserta didik dapat menentukan unsur utama penyusun jumlah ismiyyah (Mubtada + Khobar).", sub: "TP: 3.5 Memahami unsur pembentuk jumlah ismiyyah" },
+      { id: "bar-33", no: "33", type: "STRUKTUR", materi: "الْجُمْلَةُ الْفِعْلِيَّةُ", indikator: "Peserta didik dapat menentukan unsur utama penyusun jumlah fi'liyyah (Fi'il + Fa'il).", sub: "TP: 3.5 Memahami unsur pembentuk jumlah fi'liyyah" },
+      { id: "bar-34", no: "34", type: "STRUKTUR", materi: "الْجُمْلَةُ الْإِسْمِيَّةُ", indikator: "Disajikan empat pilihan kalimat, peserta didik dapat menentukan kalimat yang termasuk jumlah ismiyyah dengan benar.", sub: "TP: 3.5 Membedakan jumlah ismiyyah dan fi'liyyah" },
+      { id: "bar-35", no: "35", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Disajikan teks pendek tentang aktivitas harian, peserta didik dapat menentukan waktu tokoh berangkat ke sekolah.", sub: "TP: 3.2 Memahami isi teks sederhana tentang kegiatan sehari-hari" },
+      { id: "bar-36", no: "36", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Peserta didik dapat menentukan arti ungkapan (أَرْجِعُ إِلَى الْبَيْتِ) ke dalam bahasa Indonesia dengan benar.", sub: "TP: 3.2 Memahami mufradat kegiatan sehari-hari" },
+      { id: "bar-37", no: "37", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Peserta didik dapat menentukan arti dari kata (الرسم) ke dalam bahasa Indonesia dengan tepat.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-38", no: "38", type: "السَّاعَةُ", materi: "السَّاعَةُ", indikator: "Disajikan ungkapan waktu (السَّاعَةُ السَّادِسَةُ إِلَّا رُبْعًا), peserta didik dapat menentukan konversi angkanya (05.45) dengan tepat.", sub: "TP: 3.1 Memahami ungkapan waktu dalam bahasa Arab" },
+      { id: "bar-39", no: "39", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Peserta didik dapat menentukan arti dari kata (الهواية) ke dalam bahasa Indonesia dengan tepat.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-40", no: "40", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Peserta didik dapat menentukan arti dari fi'il (أَسْتَحِمُ) ke dalam bahasa Indonesia dengan tepat.", sub: "TP: 3.2 Memahami mufradat kegiatan sehari-hari" },
+      { id: "bar-41", no: "41", type: "STRUKTUR", materi: "الْجُمْلَةُ الْفِعْلِيَّةُ", indikator: "Disajikan empat pilihan kalimat, peserta didik dapat menentukan susunan jumlah fi'liyyah yang benar.", sub: "TP: 3.5 Menyusun/memilih jumlah fi'liyyah yang benar" },
+      { id: "bar-42", no: "42", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Peserta didik dapat menentukan kata kerja bahasa Arab yang bermakna \"menulis\" dengan tepat.", sub: "TP: 3.3 Memahami mufradat fi'il terkait hobi" },
+      { id: "bar-43", no: "43", type: "STRUKTUR", materi: "الْفِعْلُ الْمُضَارِعُ", indikator: "Disajikan kalimat rumpang dengan subjek muannats (فَاطِمَة), peserta didik dapat melengkapinya dengan fi'il mudhori' yang sesuai.", sub: "TP: 3.5 Menerapkan tashrif fi'il mudhori' sesuai fa'il" },
+      { id: "bar-44", no: "44", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan paragraf pendek tentang hobi memasak dan membaca, peserta didik dapat menentukan hobi utama tokoh dalam teks.", sub: "TP: 3.3 Memahami isi bacaan sederhana tentang hobi" },
+      { id: "bar-45", no: "45", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan paragraf pendek tentang hobi memasak, peserta didik dapat menentukan waktu tokoh melakukan kegiatan memasak.", sub: "TP: 3.3 Memahami isi bacaan sederhana tentang hobi" },
+      { id: "bar-46", no: "46", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan tabel berisi 4 mufradat tentang hobi dalam bahasa Arab, peserta didik dapat menerjemahkannya ke dalam bahasa Indonesia dengan tepat.", sub: "TP: 3.3 Memahami mufradat tentang hobi" },
+      { id: "bar-47", no: "47", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Disajikan 3 kalimat bahasa Arab tentang aktivitas di rumah, peserta didik dapat menerjemahkannya ke dalam bahasa Indonesia dengan benar.", sub: "TP: 3.4 Menerjemahkan kalimat sederhana bahasa Arab" },
+      { id: "bar-48", no: "48", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan teks bacaan tentang hobi Ahmad serta tabel pernyataan benar/salah, peserta didik dapat menentukan kalimat bahasa Arab yang sesuai dengan terjemahan yang diminta.", sub: "TP: 3.3 Menganalisis isi dan terjemahan teks qira'ah" },
+      { id: "bar-49", no: "49", type: "يَوْمِيَّاتُنَا", materi: "يَوْمِيَّاتُنَا", indikator: "Disajikan 6 kalimat acak mengenai aktivitas harian dari bangun tidur hingga pulang sekolah, peserta didik dapat mengurutkannya menjadi paragraf yang runtut.", sub: "TP: 4.2 Menyusun kalimat acak menjadi paragraf yang padu" },
+      { id: "bar-50", no: "50", type: "الْهِوَايَةُ", materi: "الْهِوَايَةُ", indikator: "Disajikan 5 pernyataan bahasa Arab tentang hobi dan tempat pelaksanaannya, peserta didik dapat mengidentifikasi pernyataan yang benar beserta alasan/artinya.", sub: "TP: 4.3 Mengevaluasi kebenaran makna kalimat tentang hobi" }
+    ]
+  },
+
+  "IPA": {
+    meta: "Kisi-Kisi ASAS Fisika Kelas VIII (20 PG + 2 Esai) & Topik Materi Kelas VIII",
+    tabs: [
+      { id: "ALL", label: "Semua (16)" },
+      { id: "PG", label: "Pilihan Ganda (14)" },
+      { id: "ESAI", label: "Esai (2)" }
+    ],
+    items: [
+      { id: "ipa-pg-1", no: "PG 1", type: "PG", materi: "Bab 1 · Definisi Gerak", indikator: "Memahami definisi gerak relatif terhadap titik acuan." },
+      { id: "ipa-pg-2", no: "PG 2", type: "PG", materi: "Bab 1 · Ticker Timer & GLBB", indikator: "Membaca pola ketukan ticker timer pada Gerak Lurus Berubah Beraturan (GLBB)." },
+      { id: "ipa-pg-3", no: "PG 3", type: "PG", materi: "Bab 1 · Resultan Gaya", indikator: "Menghitung resultan gaya searah (+) dan berlawanan arah (−)." },
+      { id: "ipa-pg-4", no: "PG 4", type: "PG", materi: "Bab 1 · Hukum I & II Newton", indikator: "Mengidentifikasi contoh peristiwa Hukum I dan Hukum II Newton dalam kehidupan sehari-hari." },
+      { id: "ipa-pg-5", no: "PG 5", type: "PG", materi: "Bab 2 · Katrol", indikator: "Mengidentifikasi jenis-jenis katrol dan menghitung gaya beban dengan rumus F_B = n × F_K." },
+      { id: "ipa-pg-6", no: "PG 6", type: "PG", materi: "Bab 2 · Roda Berporos", indikator: "Menentukan contoh alat yang menerapkan prinsip roda berporos." },
+      { id: "ipa-pg-7", no: "PG 7", type: "PG", materi: "Bab 2 · Pengungkit", indikator: "Menyebutkan nama bagian-bagian pengungkit dan alat pada masing-masing jenis pengungkit." },
+      { id: "ipa-pg-8", no: "PG 8", type: "PG", materi: "Bab 2 · Bidang Miring", indikator: "Menghitung Keuntungan Mekanis bidang miring menggunakan rumus KM = l / h." },
+      { id: "ipa-pg-9", no: "PG 9", type: "PG", materi: "Bab 2 · Prinsip Kerja Pesawat Sederhana", indikator: "Memahami prinsip kerja pesawat sederhana dalam kehidupan maupun sistem gerak." },
+      { id: "ipa-pg-10", no: "PG 10", type: "PG", materi: "Bab 3 · Tekanan Zat Padat", indikator: "Penerapan logika rumus serta hitungan F = m × g dan P = F / A pada tekanan zat padat." },
+      { id: "ipa-pg-11", no: "PG 11", type: "PG", materi: "Bab 3 · Tekanan Hidrostatis", indikator: "Penerapan logika menggunakan rumus tekanan hidrostatis (P_h = ρ × g × h)." },
+      { id: "ipa-pg-12", no: "PG 12", type: "PG", materi: "Bab 3 · Hukum Archimedes", indikator: "Perbandingan massa jenis benda dengan massa jenis zat cair serta hitungan gaya apung F_A = ρ × g × V." },
+      { id: "ipa-pg-13", no: "PG 13", type: "PG", materi: "Bab 3 · Bejana Berhubungan", indikator: "Ketidakberlakuan bejana berhubungan serta hitungan h_2 = (ρ_1 × h_1) / ρ_2 dan selisih x = h_2 − h_1." },
+      { id: "ipa-pg-14", no: "PG 14", type: "PG", materi: "Bab 3 · Hukum Pascal", indikator: "Menghitung gaya menggunakan rumus Hukum Pascal F_1 = (F_2 × A_1) / A_2." },
+      { id: "ipa-es-1", no: "Esai 1", type: "ESAI", materi: "Bab 2 · Bidang Miring (Benar/Salah)", indikator: "Mengevaluasi pernyataan Benar/Salah beserta cara penyelesaian: KM = l / h, F_B = KM × F_K, dan m = F_B / g." },
+      { id: "ipa-es-2", no: "Esai 2", type: "ESAI", materi: "Bab 3 · Hukum Boyle", indikator: "Menyelesaikan perhitungan volume gas menggunakan rumus Hukum Boyle V_2 = (P_1 × V_1) / P_2." }
+    ]
+  },
+
+  "IPS": {
+    meta: "SMPIT ASSU'ADAA · ASAS IPS Kelas VIII · Kurikulum Merdeka (45 PG + 5 Uraian)",
+    tabs: [
+      { id: "ALL", label: "Semua Soal (50)" },
+      { id: "PG", label: "Pilihan Ganda (45)" },
+      { id: "URAIAN", label: "Uraian (5)" }
+    ],
+    items: [
+      { id: "ips-pg-1", no: "PG 1", type: "PG", materi: "Letak geografis Indonesia", indikator: "Peserta didik dapat mengidentifikasi posisi geografis Indonesia berdasarkan letak dua benua.", sub: "Kognitif: C1 · Level 1" },
+      { id: "ips-pg-2", no: "PG 2", type: "PG", materi: "Letak geografis Indonesia", indikator: "Peserta didik dapat menyebutkan dua samudra yang mengapit Indonesia.", sub: "Kognitif: C2 · Level 2" },
+      { id: "ips-pg-3", no: "PG 3", type: "PG", materi: "Pengaruh letak geografis Indonesia", indikator: "Peserta didik dapat menganalisis pengaruh strategis letak geografis Indonesia terhadap aktivitas perdagangan.", sub: "Kognitif: C3 · Level 3" },
+      { id: "ips-pg-4", no: "PG 4", type: "PG", materi: "Pengaruh letak geografis terhadap iklim", indikator: "Peserta didik dapat mengidentifikasi pengaruh letak geografis Indonesia terhadap kondisi iklim.", sub: "Kognitif: C4 · Level 4" },
+      { id: "ips-pg-5", no: "PG 5", type: "PG", materi: "Angin muson dan musim di Indonesia", indikator: "Peserta didik dapat menentukan faktor yang memengaruhi pergantian musim di Indonesia.", sub: "Kognitif: C5 · Level 5" },
+      { id: "ips-pg-6", no: "PG 6", type: "PG", materi: "Letak geologis Indonesia", indikator: "Peserta didik dapat menyebutkan lempeng tektonik besar yang bertemu di wilayah Indonesia.", sub: "Kognitif: C6 · Level 6" },
+      { id: "ips-pg-7", no: "PG 7", type: "PG", materi: "Pengaruh letak geologis Indonesia", indikator: "Peserta didik dapat menjelaskan penyebab banyaknya gunung api aktif di Indonesia.", sub: "Kognitif: C7 · Level 7" },
+      { id: "ips-pg-8", no: "PG 8", type: "PG", materi: "Pengaruh ketinggian tempat terhadap suhu", indikator: "Peserta didik dapat menjelaskan hubungan ketinggian tempat dengan suhu udara.", sub: "Kognitif: C8 · Level 8" },
+      { id: "ips-pg-9", no: "PG 9", type: "PG", materi: "Dampak pertemuan lempeng tektonik", indikator: "Peserta didik dapat menganalisis dampak pertemuan tiga lempeng tektonik terhadap wilayah Indonesia.", sub: "Kognitif: C9 · Level 9" },
+      { id: "ips-pg-10", no: "PG 10", type: "PG", materi: "Pengaruh cuaca terhadap aktivitas masyarakat", indikator: "Peserta didik dapat menentukan contoh dampak perubahan cuaca terhadap kegiatan masyarakat.", sub: "Kognitif: C10 · Level 10" },
+      { id: "ips-pg-11", no: "PG 11", type: "PG", materi: "Upaya menghadapi musim kemarau", indikator: "Peserta didik dapat menentukan upaya tepat untuk mengatasi kekeringan dan keterbatasan air bersih.", sub: "Kognitif: C11 · Level 11" },
+      { id: "ips-pg-12", no: "PG 12", type: "PG", materi: "Pemanfaatan informasi cuaca oleh nelayan", indikator: "Peserta didik dapat menjelaskan tujuan nelayan memperhatikan informasi cuaca sebelum melaut.", sub: "Kognitif: C12 · Level 12" },
+      { id: "ips-pg-13", no: "PG 13", type: "PG", materi: "Perbedaan cuaca dan iklim", indikator: "Peserta didik dapat mengklasifikasikan pernyataan yang menunjukkan kondisi cuaca.", sub: "Kognitif: C13 · Level 13" },
+      { id: "ips-pg-14", no: "PG 14", type: "PG", materi: "Jenis hutan berdasarkan fungsi", indikator: "Peserta didik dapat mengidentifikasi jenis hutan berdasarkan fungsi pelestarian keanekaragaman hayati.", sub: "Kognitif: C14 · Level 14" },
+      { id: "ips-pg-15", no: "PG 15", type: "PG", materi: "Penggolongan barang tambang", indikator: "Peserta didik dapat menentukan golongan barang tambang berdasarkan tujuan pemanfaatannya sesuai klasifikasi dalam soal.", sub: "Kognitif: C15 · Level 15" },
+      { id: "ips-pg-16", no: "PG 16", type: "PG", materi: "Bahan galian mineral", indikator: "Peserta didik dapat mengidentifikasi contoh bahan galian mineral.", sub: "Kognitif: C16 · Level 16" },
+      { id: "ips-pg-17", no: "PG 17", type: "PG", materi: "Kontravensi", indikator: "Peserta didik dapat mengidentifikasi bentuk interaksi sosial berdasarkan ilustrasi hubungan antarpartai politik.", sub: "Kognitif: C1 · Level 1" },
+      { id: "ips-pg-18", no: "PG 18", type: "PG", materi: "Skala peta", indikator: "Peserta didik dapat menghitung jarak sebenarnya berdasarkan jarak pada peta dan skala.", sub: "Kognitif: C1 · Level 1" },
+      { id: "ips-pg-19", no: "PG 19", type: "PG", materi: "Skala peta", indikator: "Peserta didik dapat menentukan skala peta berdasarkan jarak pada peta dan jarak sebenarnya.", sub: "Kognitif: C1 · Level 1" },
+      { id: "ips-pg-20", no: "PG 20", type: "PG", materi: "Skala peta", indikator: "Peserta didik dapat menghitung jarak sebenarnya dari ilustrasi peta wisata.", sub: "Kognitif: C1 · Level 1" },
+      { id: "ips-pg-21", no: "PG 21", type: "PG", materi: "Kontravensi", indikator: "Peserta didik dapat mengidentifikasi bentuk interaksi sosial berdasarkan ilustrasi hubungan antarpartai politik.", sub: "Kognitif: C4 · Level 3" },
+      { id: "ips-pg-22", no: "PG 22", type: "PG", materi: "Interaksi sosial asosiatif dan disosiatif", indikator: "Peserta didik dapat mengelompokkan bentuk interaksi sosial yang tidak termasuk interaksi asosiatif.", sub: "Kognitif: C2 · Level 2" },
+      { id: "ips-pg-23", no: "PG 23", type: "PG", materi: "Hubungan sosial asosiatif", indikator: "Peserta didik dapat menentukan contoh hubungan sosial asosiatif dalam kehidupan masyarakat.", sub: "Kognitif: C1 · Level 1" },
+      { id: "ips-pg-24", no: "PG 24", type: "PG", materi: "Akulturasi", indikator: "Peserta didik dapat mengidentifikasi proses percampuran budaya yang mempertahankan unsur budaya asli.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-25", no: "PG 25", type: "PG", materi: "Indikator kualitas penduduk", indikator: "Peserta didik dapat membedakan indikator kualitas penduduk dan indikator kuantitas/pertumbuhan penduduk.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-26", no: "PG 26", type: "PG", materi: "Indeks Pembangunan Manusia", indikator: "Peserta didik dapat mengidentifikasi indikator pendidikan dalam penghitungan IPM.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-27", no: "PG 27", type: "PG", materi: "Hukum penawaran", indikator: "Peserta didik dapat menganalisis hubungan antara perubahan harga dan jumlah barang yang ditawarkan.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-28", no: "PG 28", type: "PG", materi: "Permintaan, penawaran, dan harga keseimbangan", indikator: "Peserta didik dapat memprediksi perubahan harga ketika penawaran meningkat dan permintaan tetap.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-29", no: "PG 29", type: "PG", materi: "Hukum permintaan", indikator: "Peserta didik dapat mengidentifikasi penerapan hukum permintaan berdasarkan perubahan harga dan daya beli.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-30", no: "PG 30", type: "PG", materi: "Faktor yang memengaruhi penawaran", indikator: "Peserta didik dapat menganalisis pengaruh kenaikan biaya bahan baku terhadap penawaran.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-31", no: "PG 31", type: "PG", materi: "Permintaan dan penawaran", indikator: "Peserta didik dapat menganalisis pengaruh kenaikan biaya bahan baku terhadap penawaran.", sub: "Kognitif: C3 · Level 3" },
+      { id: "ips-pg-32", no: "PG 32", type: "PG", materi: "Konektivitas antarruang", indikator: "Peserta didik dapat mengidentifikasi faktor-faktor yang memengaruhi konektivitas antarruang.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-33", no: "PG 33", type: "PG", materi: "Interaksi antarruang", indikator: "Peserta didik dapat menjelaskan penyebab terjadinya interaksi antarruang berdasarkan perbedaan potensi wilayah.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-34", no: "PG 34", type: "PG", materi: "Teknologi dan konektivitas antarruang", indikator: "Peserta didik dapat menjelaskan pengaruh kemajuan teknologi informasi dan komunikasi terhadap konektivitas.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-35", no: "PG 35", type: "PG", materi: "Manfaat konektivitas antarwilayah", indikator: "Peserta didik dapat menentukan dampak positif konektivitas antarwilayah bagi pemenuhan kebutuhan.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-36", no: "PG 36", type: "PG", materi: "Manusia, ruang, dan waktu", indikator: "Peserta didik dapat menjelaskan peran manusia dalam peristiwa sejarah dan kehidupan sosial.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-37", no: "PG 37", type: "PG", materi: "Manusia, ruang, dan waktu", indikator: "Peserta didik dapat menjelaskan pengertian ruang dalam kajian IPS.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-38", no: "PG 38", type: "PG", materi: "Manusia, ruang, dan waktu", indikator: "Peserta didik dapat menjelaskan fungsi waktu dalam kajian sejarah.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-39", no: "PG 39", type: "PG", materi: "Lembaga keuangan", indikator: "Peserta didik dapat mengidentifikasi kegiatan utama lembaga keuangan.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-40", no: "PG 40", type: "PG", materi: "Bank", indikator: "Peserta didik dapat mengidentifikasi lembaga keuangan yang menghimpun simpanan dan menyalurkan kredit.", sub: "Kognitif: C3 · Level 2" },
+      { id: "ips-pg-41", no: "PG 41", type: "PG", materi: "Fungsi bank", indikator: "Peserta didik dapat menentukan lembaga keuangan yang sesuai untuk menyimpan uang secara aman.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-42", no: "PG 42", type: "PG", materi: "Bank Indonesia", indikator: "Peserta didik dapat mengidentifikasi fungsi utama Bank Indonesia.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-43", no: "PG 43", type: "PG", materi: "Faktor yang memengaruhi penawaran", indikator: "Peserta didik dapat mengklasifikasikan kegiatan yang termasuk aktivitas bank.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-44", no: "PG 44", type: "PG", materi: "Pegadaian", indikator: "Peserta didik dapat menentukan lembaga keuangan yang memberikan pinjaman dengan jaminan barang.", sub: "Kognitif: C2 · Level 1" },
+      { id: "ips-pg-45", no: "PG 45", type: "PG", materi: "Bank umum dan Bank Indonesia", indikator: "Peserta didik dapat membedakan fungsi bank umum dan Bank Indonesia.", sub: "Kognitif: C4 · Level 3" },
+      { id: "ips-ur-46", no: "Uraian 46", type: "URAIAN", materi: "Keuntungan Letak Geografis Indonesia", indikator: "Disajikan gambar globe posisi geografis Indonesia, murid dapat menjelaskan keuntungan yang diperoleh Indonesia dari letak geografis tersebut.", sub: "Kognitif: C4 · Level 3 · Sukar" },
+      { id: "ips-ur-47", no: "Uraian 47", type: "URAIAN", materi: "Perhitungan Jarak Sebenarnya pada Peta", indikator: "Disajikan soal cerita dengan skala peta 1 : 500.000 dan jarak pada peta 4 cm, murid dapat menghitung jarak sebenarnya dalam kilometer lengkap dengan langkah penyelesaian dan kesimpulannya.", sub: "Kognitif: C3 · Level 2 · Sedang" },
+      { id: "ips-ur-48", no: "Uraian 48", type: "URAIAN", materi: "Perbedaan Fungsi Bank Umum dan BPR", indikator: "Murid dapat menuliskan tiga perbedaan kegiatan usaha/fungsi antara Bank Umum dan Bank Perkreditan Rakyat (BPR).", sub: "Kognitif: C2 · Level 2 · Mudah" },
+      { id: "ips-ur-49", no: "Uraian 49", type: "URAIAN", materi: "Analisis Grafik Neraca Komoditas Pangan Antarwilayah", indikator: "Disajikan grafik batang neraca surplus dan defisit komoditas beras serta cabai rawit pada Wilayah A, B, dan C, murid dapat mengidentifikasi wilayah pemasok utama beras dan wilayah yang mengalami defisit total.", sub: "Kognitif: C5 · Level 3 · Sukar" },
+      { id: "ips-ur-50", no: "Uraian 50", type: "URAIAN", materi: "Analisis Grafik Neraca Komoditas Pangan Antarwilayah", indikator: "Disajikan grafik neraca komoditas pangan tiga wilayah, murid dapat mengevaluasi kebenaran (Benar/Salah) tiga pernyataan mengenai kerja sama perdagangan antarwilayah beserta alasan logis berdasarkan data grafik.", sub: "Kognitif: C5 · Level 3 · Sukar" }
+    ]
+  },
+
+  "PPKn": {
+    meta: "SMPIT ASSU'ADAA · ASAS Pendidikan Pancasila Kelas VIII · Kurikulum Merdeka (45 PG + 5 Uraian)",
+    tabs: [
+      { id: "ALL", label: "Semua Soal (50)" },
+      { id: "PG", label: "Pilihan Ganda (45)" },
+      { id: "URAIAN", label: "Uraian (5)" }
+    ],
+    items: [
+      { id: "pkn-pg-1", no: "PG 1", type: "PG", materi: "Kedudukan Pancasila sebagai Dasar Negara", indikator: "Disajikan pernyataan tentang kedudukan Pancasila, murid dapat mengidentifikasi dasar formal Pancasila sebagai Dasar Negara RI.", sub: "Kognitif: C1 · Level 1" },
+      { id: "pkn-pg-2", no: "PG 2", type: "PG", materi: "Fungsi dan Kedudukan Pancasila", indikator: "Disajikan pernyataan mengenai penjabaran sila kedua dalam Pasal 28A–28J UUD NRI Tahun 1945, murid dapat menentukan kedudukan Pancasila yang sesuai.", sub: "Kognitif: C2 · Level 2" },
+      { id: "pkn-pg-3", no: "PG 3", type: "PG", materi: "Pancasila sebagai Pandangan Hidup Bangsa", indikator: "Disajikan informasi mengenai pidato Soekarno, murid dapat menyebutkan istilah asing untuk pandangan hidup bangsa yang sistematis dan koheren.", sub: "Kognitif: C3 · Level 3" },
+      { id: "pkn-pg-4", no: "PG 4", type: "PG", materi: "Implikasi Kedudukan Pancasila", indikator: "Disajikan konsep dasar negara, murid dapat mengidentifikasi implikasi politis/yuridis kedudukan Pancasila sebagai dasar negara.", sub: "Kognitif: C4 · Level 4" },
+      { id: "pkn-pg-5", no: "PG 5", type: "PG", materi: "Pancasila sebagai Kepribadian Bangsa", indikator: "Disajikan deskripsi penggalian nilai Pancasila dari budaya bangsa, murid dapat mengidentifikasi karakteristik nilai Pancasila yang membedakannya dengan bangsa lain.", sub: "Kognitif: C5 · Level 5" },
+      { id: "pkn-pg-6", no: "PG 6", type: "PG", materi: "Perwujudan Nilai-Nilai Pancasila", indikator: "Disajikan beberapa pernyataan perilaku dalam kehidupan bermasyarakat, murid dapat memilih contoh perwujudan nilai-nilai luhur Pancasila.", sub: "Kognitif: C6 · Level 6" },
+      { id: "pkn-pg-7", no: "PG 7", type: "PG", materi: "Pengamalan Nilai Sila-Sila Pancasila", indikator: "Disajikan ilustrasi kasus perundungan terhadap teman yang berbeda logat bahasa di sekolah, murid dapat menentukan sila Pancasila yang diamalkan oleh tokoh yang menasihati.", sub: "Kognitif: C7 · Level 7" },
+      { id: "pkn-pg-8", no: "PG 8", type: "PG", materi: "Kekuasaan Kehakiman (Yudikatif)", indikator: "Disajikan pertanyaan mengenai lembaga peradilan, murid dapat menyebutkan empat lingkungan peradilan di bawah Mahkamah Agung.", sub: "Kognitif: C8 · Level 8" },
+      { id: "pkn-pg-9", no: "PG 9", type: "PG", materi: "Pengamalan Nilai Sila Kedua Pancasila", indikator: "Disajikan ilustrasi kisah siswa yang berbagi bekal makanan kepada teman yang belum sarapan, murid dapat menganalisis nilai sila Pancasila yang diterapkan.", sub: "Kognitif: C9 · Level 9" },
+      { id: "pkn-pg-10", no: "PG 10", type: "PG", materi: "Pengamalan Nilai Sila Keempat Pancasila", indikator: "Disajikan beberapa pilihan sikap di lingkungan sekolah, murid dapat menentukan contoh sikap yang sesuai dengan nilai sila keempat Pancasila.", sub: "Kognitif: C10 · Level 10" },
+      { id: "pkn-pg-11", no: "PG 11", type: "PG", materi: "Pengamalan Nilai Sila Kelima Pancasila", indikator: "Disajikan lima pernyataan sikap sehari-hari, murid dapat mengelompokkan sikap yang mencerminkan sila Keadilan Sosial bagi Seluruh Rakyat Indonesia.", sub: "Kognitif: C11 · Level 11" },
+      { id: "pkn-pg-12", no: "PG 12", type: "PG", materi: "Bentuk Negara Kesatuan", indikator: "Disajikan pernyataan tentang bentuk negara Indonesia sesuai semangat Sumpah Pemuda, murid dapat menyebutkan pasal pengaturannya dalam UUD NRI Tahun 1945.", sub: "Kognitif: C12 · Level 12" },
+      { id: "pkn-pg-13", no: "PG 13", type: "PG", materi: "Sejarah Pemikiran Negara Kesatuan", indikator: "Disajikan informasi sidang BPUPKI mengenai paham negara integralistik, murid dapat menyebutkan tokoh pengusul konsep tersebut.", sub: "Kognitif: C13 · Level 13" },
+      { id: "pkn-pg-14", no: "PG 14", type: "PG", materi: "Pemerintahan Daerah Provinsi", indikator: "Disajikan pertanyaan mengenai struktur pemerintahan daerah, murid dapat menyebutkan sebutan pemimpin pemerintahan daerah tingkat provinsi.", sub: "Kognitif: C14 · Level 14" },
+      { id: "pkn-pg-15", no: "PG 15", type: "PG", materi: "Pemerintahan Daerah Kabupaten", indikator: "Disajikan pertanyaan mengenai struktur pemerintahan daerah, murid dapat menyebutkan sebutan kepala pemerintahan daerah tingkat kabupaten.", sub: "Kognitif: C15 · Level 15" },
+      { id: "pkn-pg-16", no: "PG 16", type: "PG", materi: "Pemerintahan Daerah Kota", indikator: "Disajikan pertanyaan mengenai struktur pemerintahan daerah, murid dapat menyebutkan sebutan pemimpin daerah tingkat kota.", sub: "Kognitif: C16 · Level 16" },
+      { id: "pkn-pg-17", no: "PG 17", type: "PG", materi: "Sistem Desentralisasi dan Otonomi Daerah", indikator: "Disajikan empat pernyataan terkait penyelenggaraan pemerintahan, murid dapat mengidentifikasi ciri-ciri sistem desentralisasi.", sub: "Kognitif: C1 · Level 1" },
+      { id: "pkn-pg-18", no: "PG 18", type: "PG", materi: "Daerah Istimewa di Indonesia", indikator: "Disajikan beberapa nama provinsi di Indonesia, murid dapat mengidentifikasi provinsi yang memiliki status daerah istimewa.", sub: "Kognitif: C1 · Level 1" },
+      { id: "pkn-pg-19", no: "PG 19", type: "PG", materi: "Tujuan Pemberian Status Keistimewaan Daerah", indikator: "Disajikan konsep otonomi khusus/istimewa, murid dapat menjelaskan tujuan pemberian status keistimewaan pada suatu daerah.", sub: "Kognitif: C1 · Level 1" },
+      { id: "pkn-pg-20", no: "PG 20", type: "PG", materi: "Perilaku Persatuan dan Kesatuan di Sekolah", indikator: "Disajikan lima contoh perilaku siswa, murid dapat memilih perilaku yang mencerminkan nilai persatuan dan kesatuan di lingkungan sekolah.", sub: "Kognitif: C1 · Level 1" },
+      { id: "pkn-pg-21", no: "PG 21", type: "PG", materi: "Bentuk Pemerintahan Republik", indikator: "Disajikan konsep bentuk pemerintahan, murid dapat mengidentifikasi ciri utama bentuk pemerintahan republik.", sub: "Kognitif: C4 · Level 3" },
+      { id: "pkn-pg-22", no: "PG 22", type: "PG", materi: "Tujuan Pemerintahan Republik", indikator: "Disajikan pernyataan tentang tujuan republik demi kemaslahatan bersama, murid dapat menentukan perilaku yang bertentangan dengan tujuan tersebut.", sub: "Kognitif: C2 · Level 2" },
+      { id: "pkn-pg-23", no: "PG 23", type: "PG", materi: "Unsur Negara Hukum", indikator: "Disajikan teori unsur negara hukum menurut A.V. Dicey (equality before the law), murid dapat menentukan pihak yang wajib mengembangkan sikap positif terhadap persamaan di hadapan hukum.", sub: "Kognitif: C1 · Level 1" },
+      { id: "pkn-pg-24", no: "PG 24", type: "PG", materi: "Persamaan Kedudukan dalam Hukum", indikator: "Disajikan kutipan bunyi pasal UUD NRI Tahun 1945 tentang persamaan kedudukan warga negara dalam hukum dan pemerintahan, murid dapat menyebutkan nomor pasalnya.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-25", no: "PG 25", type: "PG", materi: "Teori Kedaulatan Rakyat", indikator: "Disajikan informasi teori kedaulatan rakyat menurut John Locke, murid dapat menjelaskan pengertian istilah pactum unionis.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-26", no: "PG 26", type: "PG", materi: "Asas Pemilihan Umum di Indonesia", indikator: "Disajikan ilustrasi pemilih yang menggunakan hak pilih sesuai hati nuraninya sendiri tanpa paksaan, murid dapat mengidentifikasi asas pemilu yang sesuai.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-27", no: "PG 27", type: "PG", materi: "Pengertian Pemerintahan dalam Arti Sempit dan Luas", indikator: "Disajikan contoh kegiatan Presiden mengadakan rapat kabinet bersama para menteri, murid dapat mengklasifikasikan contoh pemerintahan dalam arti sempit.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-28", no: "PG 28", type: "PG", materi: "Pengertian Pemerintahan dalam Arti Sempit", indikator: "Disajikan definisi pemerintahan yang hanya mencakup kegiatan presiden dan para menteri (eksekutif), murid dapat menentukan istilah pengertian pemerintahan tersebut.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-29", no: "PG 29", type: "PG", materi: "Ciri-Ciri Negara Kesatuan", indikator: "Disajikan pilihan karakteristik bentuk negara, murid dapat mengidentifikasi salah satu ciri utama negara kesatuan.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-30", no: "PG 30", type: "PG", materi: "Pusat Pemerintahan Negara Indonesia", indikator: "Disajikan pertanyaan mengenai kedudukan pusat pemerintahan, murid dapat menyebutkan letak pusat pemerintahan Negara Indonesia.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-31", no: "PG 31", type: "PG", materi: "Pembagian Wilayah Administratif Indonesia", indikator: "Disajikan pertanyaan mengenai kedudukan pusat pemerintahan dan pembagian wilayah administratif Indonesia, murid dapat mengidentifikasinya dengan tepat.", sub: "Kognitif: C3 · Level 3" },
+      { id: "pkn-pg-32", no: "PG 32", type: "PG", materi: "Sistem Pemerintahan Indonesia", indikator: "Disajikan pertanyaan tentang sistem ketatanegaraan berdasarkan UUD 1945, murid dapat mengidentifikasi sistem pemerintahan Indonesia.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-33", no: "PG 33", type: "PG", materi: "Tujuan Peraturan Perundang-undangan", indikator: "Disajikan pernyataan tentang regulasi pemerintah, murid dapat menjelaskan tujuan utama dibuatnya peraturan oleh pemerintah.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-34", no: "PG 34", type: "PG", materi: "Pengertian Peraturan Perundang-undangan", indikator: "Disajikan definisi peraturan tertulis yang dibuat oleh lembaga negara yang berwenang, murid dapat menyebutkan istilah yang tepat.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-35", no: "PG 35", type: "PG", materi: "Hierarki Peraturan Perundang-undangan", indikator: "Disajikan pertanyaan mengenai tata urutan peraturan perundang-undangan di Indonesia, murid dapat menentukan peraturan yang menempati kedudukan tertinggi.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-36", no: "PG 36", type: "PG", materi: "Jenis Peraturan Perundang-undangan Daerah", indikator: "Disajikan proses pembentukan peraturan oleh DPRD bersama Kepala Daerah, murid dapat menentukan jenis peraturan yang dihasilkan.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-37", no: "PG 37", type: "PG", materi: "Kepatuhan terhadap Peraturan Perundang-undangan", indikator: "Disajikan pernyataan mengenai keberlakuan hukum, murid dapat menentukan subjek yang wajib mematuhi peraturan perundang-undangan.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-38", no: "PG 38", type: "PG", materi: "Prinsip Separation of Power", indikator: "Disajikan pernyataan mengenai penerapan pemisahan kekuasaan dalam UUD NRI Tahun 1945, murid dapat menjelaskan tujuan mekanisme tersebut.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-39", no: "PG 39", type: "PG", materi: "Prinsip Trias Politika", indikator: "Disajikan tujuan menjamin hak asasi warga negara melalui teori Trias Politika, murid dapat menjelaskan pembagian pemegang fungsi kekuasaan negara.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-40", no: "PG 40", type: "PG", materi: "Kekuasaan Eksaminatif", indikator: "Disajikan deskripsi tugas pemeriksaan pengelolaan dan tanggung jawab keuangan negara, murid dapat mengidentifikasi jenis kekuasaan/lembaga yang menjalankannya.", sub: "Kognitif: C3 · Level 2" },
+      { id: "pkn-pg-41", no: "PG 41", type: "PG", materi: "Analisis Hierarki Peraturan Perundang-undangan", indikator: "Disajikan gambar piramida tata urutan peraturan perundang-undangan, murid dapat menganalisis pernyataan yang tidak sesuai dengan susunan pada gambar tersebut.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-42", no: "PG 42", type: "PG", materi: "Lembaga Kekuasaan Legislatif", indikator: "Disajikan pertanyaan tentang pembagian kekuasaan di Indonesia, murid dapat menyebutkan lembaga negara pemegang kekuasaan legislatif.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-43", no: "PG 43", type: "PG", materi: "Kekuasaan Yudikatif", indikator: "Disajikan istilah kekuasaan yudikatif, murid dapat menjelaskan ruang lingkup kewenangan kekuasaan yudikatif.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-44", no: "PG 44", type: "PG", materi: "Lembaga Kekuasaan Eksekutif", indikator: "Disajikan nama jabatan Presiden dan Wakil Presiden, murid dapat mengidentifikasi bidang kekuasaan yang dijalankan dalam sistem ketatanegaraan Indonesia.", sub: "Kognitif: C2 · Level 1" },
+      { id: "pkn-pg-45", no: "PG 45", type: "PG", materi: "Sistem Pemerintahan Parlementer", indikator: "Disajikan perbandingan sistem pemerintahan, murid dapat menyebutkan pemegang jabatan kepala pemerintahan dalam sistem parlementer.", sub: "Kognitif: C4 · Level 3" },
+      { id: "pkn-ur-46", no: "Uraian 46", type: "URAIAN", materi: "Perkembangan Penerapan Trias Politika di Indonesia", indikator: "Murid dapat menjelaskan perkembangan penerapan prinsip Trias Politika di Indonesia mulai dari masa awal kemerdekaan hingga era reformasi saat ini.", sub: "Kognitif: C4 · Level 3 · Sukar" },
+      { id: "pkn-ur-47", no: "Uraian 47", type: "URAIAN", materi: "Fungsi Presiden sebagai Kepala Negara", indikator: "Murid dapat menyebutkan tiga contoh kewenangan/fungsi Presiden dalam kapasitasnya sebagai kepala negara menurut UUD NRI Tahun 1945.", sub: "Kognitif: C3 · Level 2 · Sedang" },
+      { id: "pkn-ur-48", no: "Uraian 48", type: "URAIAN", materi: "Keistimewaan Daerah Istimewa Yogyakarta", indikator: "Murid dapat menjelaskan lima urusan keistimewaan yang dimiliki Daerah Istimewa Yogyakarta berdasarkan undang-undang.", sub: "Kognitif: C2 · Level 2 · Mudah" },
+      { id: "pkn-ur-49", no: "Uraian 49", type: "URAIAN", materi: "Pembagian Kekuasaan Trias Politika di Indonesia", indikator: "Disajikan teks stimulus tentang penerapan Trias Politika di Indonesia, murid dapat mengevaluasi kebenaran (Benar/Salah) empat pernyataan beserta alasan logisnya.", sub: "Kognitif: C5 · Level 3 · Sukar" },
+      { id: "pkn-ur-50", no: "Uraian 50", type: "URAIAN", materi: "Pemerintahan Daerah Provinsi, Kabupaten, dan Kota", indikator: "Disajikan teks stimulus tentang pemerintahan daerah, murid dapat mengevaluasi kebenaran (Benar/Salah) empat pernyataan mengenai struktur dan tujuan pemerintahan daerah beserta alasannya.", sub: "Kognitif: C5 · Level 3 · Sukar" }
+    ]
+  }
+};
+
+const STORAGE_CHECKED_KEY = "kisi-yez-checked-v1";
+let checkedSet = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_CHECKED_KEY) || "[]");
+  if (Array.isArray(saved)) checkedSet = new Set(saved);
+} catch (e) {}
+
+function saveChecked() {
+  try {
+    localStorage.setItem(STORAGE_CHECKED_KEY, JSON.stringify([...checkedSet]));
+  } catch (e) {}
+}
+
+let activeSubject = null;
+let activeType = "ALL";
+let activeStatus = "ALL";
+
+const homeView = document.getElementById("homeView");
+const kisiView = document.getElementById("kisiView");
+const kisiTitle = document.getElementById("kisiTitle");
+const kisiMeta = document.getElementById("kisiMeta");
+const kisiProgress = document.getElementById("kisiProgress");
+const kisiSearch = document.getElementById("kisiSearch");
+const kisiMateriFilter = document.getElementById("kisiMateriFilter");
+const kisiTypeTabs = document.getElementById("kisiTypeTabs");
+const kisiList = document.getElementById("kisiList");
+const topActiveMapel = document.getElementById("topActiveMapel");
+
+function goHome() {
+  activeSubject = null;
+  topActiveMapel.textContent = "";
+  kisiView.classList.remove("active");
+  homeView.style.display = "block";
+}
+
+function openSubject(subject) {
+  const data = KISI_DATA[subject];
+  if (!data) {
+    alert("Kisi-kisi untuk " + subject + " belum tersedia di berkas yang diunggah.");
+    return;
+  }
+  activeSubject = subject;
+  activeType = "ALL";
+  activeStatus = "ALL";
+  kisiSearch.value = "";
+
+  document.querySelectorAll('.tabs-row .tab-pill[data-status]').forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.status === "ALL");
+  });
+
+  homeView.style.display = "none";
+  kisiView.classList.add("active");
+  topActiveMapel.textContent = "· " + subject;
+  kisiTitle.textContent = "Kisi-Kisi " + subject;
+  kisiMeta.textContent = data.meta;
+
+  // Render tabs
+  kisiTypeTabs.innerHTML = "";
+  data.tabs.forEach(t => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab-pill" + (t.id === activeType ? " active" : "");
+    btn.textContent = t.label;
+    btn.dataset.type = t.id;
+    btn.addEventListener("click", () => {
+      activeType = t.id;
+      kisiTypeTabs.querySelectorAll(".tab-pill").forEach(el => el.classList.toggle("active", el.dataset.type === t.id));
+      renderKisiList();
+    });
+    kisiTypeTabs.appendChild(btn);
+  });
+
+  // Populate materi dropdown
+  const uniqueMateri = [...new Set(data.items.map(it => it.materi))];
+  kisiMateriFilter.innerHTML = '<option value="ALL">Semua Materi Pokok</option>';
+  uniqueMateri.forEach(m => {
+    const opt = document.createElement("option");
+    opt.value = m;
+    opt.textContent = m;
+    kisiMateriFilter.appendChild(opt);
+  });
+
+  renderKisiList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderKisiList() {
+  if (!activeSubject) return;
+  const data = KISI_DATA[activeSubject];
+  const q = kisiSearch.value.trim().toLowerCase();
+  const selectedMateri = kisiMateriFilter.value;
+
+  const totalItems = data.items.length;
+  const doneCount = data.items.filter(it => checkedSet.has(it.id)).length;
+  kisiProgress.textContent = `Dipelajari: ${doneCount} / ${totalItems}`;
+
+  const filtered = data.items.filter(it => {
+    if (activeType !== "ALL" && it.type !== activeType) return false;
+    if (selectedMateri !== "ALL" && it.materi !== selectedMateri) return false;
+    const isDone = checkedSet.has(it.id);
+    if (activeStatus === "CHECKED" && !isDone) return false;
+    if (activeStatus === "UNCHECKED" && isDone) return false;
+    if (q) {
+      const hay = `${it.no} ${it.materi} ${it.indikator} ${it.sub || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    kisiList.innerHTML = '<div class="empty-state">Tidak ada indikator kisi-kisi yang cocok dengan filter saat ini.</div>';
+    return;
+  }
+
+  kisiList.innerHTML = "";
+  filtered.forEach(it => {
+    const isDone = checkedSet.has(it.id);
+    const card = document.createElement("div");
+    card.className = "kisi-card" + (isDone ? " done" : "");
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "kisi-check";
+    cb.checked = isDone;
+    cb.setAttribute("aria-label", `Tandai indikator ${it.no} selesai`);
+    cb.addEventListener("change", () => {
+      if (cb.checked) checkedSet.add(it.id);
+      else checkedSet.delete(it.id);
+      saveChecked();
+      renderKisiList();
+    });
+
+    const body = document.createElement("div");
+    body.className = "kisi-body";
+
+    const badges = document.createElement("div");
+    badges.className = "kisi-badges";
+    badges.innerHTML = `
+      <span class="badge">No. ${it.no}</span>
+      <span class="badge materi">${it.materi}</span>
+    `;
+
+    const p = document.createElement("p");
+    p.className = "kisi-indikator";
+    p.textContent = it.indikator;
+
+    body.appendChild(badges);
+    body.appendChild(p);
+
+    if (it.sub) {
+      const sub = document.createElement("div");
+      sub.className = "kisi-sub";
+      sub.textContent = it.sub;
+      body.appendChild(sub);
+    }
+
+    card.appendChild(cb);
+    card.appendChild(body);
+    kisiList.appendChild(card);
+  });
+}
+
+document.getElementById("backToHomeBtn").addEventListener("click", goHome);
+document.getElementById("topHomeBtn").addEventListener("click", goHome);
+kisiSearch.addEventListener("input", renderKisiList);
+kisiMateriFilter.addEventListener("change", renderKisiList);
+
+document.querySelectorAll('.tabs-row .tab-pill[data-status]').forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeStatus = btn.dataset.status;
+    document.querySelectorAll('.tabs-row .tab-pill[data-status]').forEach(el => {
+      el.classList.toggle("active", el.dataset.status === activeStatus);
+    });
+    renderKisiList();
+  });
+});
+
+document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+  if (!activeSubject) return;
+  activeType = "ALL";
+  activeStatus = "ALL";
+  kisiSearch.value = "";
+  kisiMateriFilter.value = "ALL";
+  kisiTypeTabs.querySelectorAll(".tab-pill").forEach(el => el.classList.toggle("active", el.dataset.type === "ALL"));
+  document.querySelectorAll('.tabs-row .tab-pill[data-status]').forEach(el => el.classList.toggle("active", el.dataset.status === "ALL"));
+  renderKisiList();
+});
+</script>
+</body>
+</html>
