@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kisi2yez</title>
+<title></title>
 <link rel="icon" type="image/png" href="./assets/fav.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -990,6 +990,26 @@ body.lock{
 </aside>
 
 <script>
+const animatedTitle='K.i.s.i.2.y.e.s';
+let titlePosition=0;
+let titleDeleting=false;
+function animateTitle(){
+  document.title=animatedTitle.slice(0,titlePosition);
+  if(!titleDeleting&&titlePosition===animatedTitle.length){
+    titleDeleting=true;
+    setTimeout(animateTitle,1000);
+    return;
+  }
+  if(titleDeleting&&titlePosition===0){
+    titleDeleting=false;
+    setTimeout(animateTitle,500);
+    return;
+  }
+  titlePosition+=titleDeleting?-1:1;
+  setTimeout(animateTitle,titleDeleting?120:180);
+}
+animateTitle();
+
 const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay');
 const diagonalRay=document.getElementById('diagonalRay');
 const RAY_CYCLE_MS=12000;
