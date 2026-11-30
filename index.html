@@ -994,7 +994,7 @@ const animatedTitle='Kisi2yez';
 let titlePosition=0;
 let titleDeleting=false;
 function animateTitle(){
-  document.title=animatedTitle.slice(0,titlePosition);
+  document.title=titlePosition===0?'\u200B':animatedTitle.slice(0,titlePosition);
   if(!titleDeleting&&titlePosition===animatedTitle.length){
     titleDeleting=true;
     setTimeout(animateTitle,1000);
